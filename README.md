@@ -768,7 +768,7 @@ nvim --version
 
 ## 14. License
 
-[MIT License.]()
+[MIT License.](LICENSE)
 
 ---
 
