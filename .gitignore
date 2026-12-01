@@ -1,0 +1,13 @@
+# Neovim runtime files
+*.swp
+*.swo
+*.bak
+*.tmp
+*~
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
