@@ -267,6 +267,48 @@ SQL LSP `sqls` не встановлювали через залежність �
 :lua print(vim.inspect(vim.lsp.get_clients({bufnr=0})))
 ```
 
+### Bash LSP та ShellCheck
+
+- `bashls` — мовний сервер для Bash через `bash-language-server`.
+- `shellcheck` — статичний аналізатор shell-скриптів.
+- ShellCheck встановлений системно: `/usr/bin/shellcheck`.
+- Перевірена версія: `0.11.0`.
+- Діагностика ShellCheck передається в Neovim через `bashls`.
+
+Перевірка в терміналі:
+
+```bash
+command -v shellcheck
+shellcheck --version
+shellcheck -s bash script.sh
+```
+
+Перевірка у Neovim:
+
+```vim
+:LspInfo
+:lua print(vim.inspect(vim.lsp.get_clients({name="bashls"})))
+:lua print(vim.inspect(vim.diagnostic.get(0)))
+```
+
+Приклад діагностики:
+
+```text
+SC2086: Double quote to prevent globbing and word splitting.
+```
+
+Виправлення типового випадку:
+
+```bash
+# Не рекомендовано
+echo $name
+
+# Рекомендовано
+echo "$name"
+```
+
+У списку діагностик Neovim цей приклад відображався з кодом `SC2086` та рівнем `INFO` (severity 3). Рівень у Neovim визначається передачею діагностики через мовний сервер.
+
 ---
 
 ## 9. Completion — автодоповнення
@@ -386,7 +428,6 @@ SQL LSP `sqls` не встановлювали через залежність �
 │   │   ├── autocmds.lua
 │   │   ├── keymaps.lua
 │   │   ├── lazy.lua
-│   │   ├── lsp.lua
 │   │   └── options.lua
 │   │
 │   └── plugins/
@@ -399,7 +440,10 @@ SQL LSP `sqls` не встановлювали через залежність �
 │       └── telescope.lua
 │
 ├── init.lua
-└── lazy-lock.json
+├── lazy-lock.json
+├── README.md
+├── nvim-cheat-sheet-uk.md
+└── LICENSE
 ```
 
 ### Призначення директорій
@@ -411,8 +455,9 @@ SQL LSP `sqls` не встановлювали через залежність �
 | `config/keymaps.lua` | Комбінації клавіш |
 | `config/autocmds.lua` | Автоматичні події |
 | `config/lazy.lua` | Менеджер плагінів |
-| `config/lsp.lua` | LSP keymaps і діагностика |
-| `plugins/` | Опис плагінів |
+| `plugins/lsp.lua` | Налаштування LSP, серверів і пов'язаних keymaps |
+| `plugins/completion.lua` | Completion та LuaSnip |
+| `plugins/` | Опис інших плагінів |
 | `after/ftplugin/` | Налаштування окремих мов |
 | `lazy-lock.json` | Зафіксовані версії плагінів |
 
@@ -432,7 +477,7 @@ SQL LSP `sqls` не встановлювали через залежність �
 
 ---
 
-**Версія шпаргалки: 1.1**
+**Версія шпаргалки: 1.2**
 
 Базується на фактичній структурі конфігурації Neovim користувача.
 

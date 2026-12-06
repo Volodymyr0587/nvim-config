@@ -34,6 +34,8 @@
 | Colorscheme | Tokyo Night |
 | Leader key | Space |
 
+Для графічного запуску Neovim із файлового менеджера Node.js із NVM також має бути доступний у `PATH` графічної сесії. Для цього шлях до версії Node.js за замовчуванням додано в `~/.profile`. Після зміни `.profile` достатньо вийти з графічного сеансу та увійти знову.
+
 Перевірка версій:
 
 ```bash
@@ -101,6 +103,9 @@ git --version
 ├── init.lua
 ├── lazy-lock.json
 ├── .gitignore
+├── README.md
+├── nvim-cheat-sheet-uk.md
+├── LICENSE
 │
 ├── lua/
 │   ├── config/
@@ -110,9 +115,13 @@ git --version
 │   │   └── lazy.lua
 │   │
 │   └── plugins/
+│       ├── init.lua
 │       ├── colorscheme.lua
-│       ├── telescope.lua
-│       └── lsp.lua
+│       ├── completion.lua
+│       ├── lsp.lua
+│       ├── lualine.lua
+│       ├── neo-tree.lua
+│       └── telescope.lua
 │
 └── after/
     └── ftplugin/
@@ -125,7 +134,7 @@ git --version
         └── sql.lua
 ```
 
-Це основні файли та підтверджена архітектура. Каталог `lua/plugins/` може містити додаткові модулі в міру розвитку конфігурації.
+Це актуальна структура конфігурації. Налаштування LSP розміщені в `lua/plugins/lsp.lua`; окремого `lua/config/lsp.lua` у поточній структурі немає.
 
 ---
 
@@ -339,6 +348,43 @@ vim.lsp.enable()
 
 `sqls` не включений до поточної конфігурації: його встановлення потребувало Go, який ми вирішили не додавати до системи.
 
+#### Bash LSP та ShellCheck
+
+Для Bash використовується `bashls` (`bash-language-server`). Статичний аналіз shell-скриптів виконує окремий інструмент ShellCheck.
+
+Поточний стан:
+- ShellCheck встановлений через системний пакетний менеджер.
+- Виконуваний файл: `/usr/bin/shellcheck`.
+- Перевірена версія: `0.11.0`.
+- `bashls` успішно передає діагностику ShellCheck до Neovim.
+- Інтеграцію перевірено на діагностиці `SC2086` (неекранована змінна, яка може спричинити word splitting або globbing).
+
+Перевірка встановлення:
+
+```bash
+command -v shellcheck
+shellcheck --version
+shellcheck -s bash script.sh
+```
+
+Перевірка у Neovim:
+
+```vim
+:LspInfo
+:lua print(vim.inspect(vim.lsp.get_clients({name="bashls"})))
+:lua print(vim.inspect(vim.diagnostic.get(0)))
+```
+
+Приклад `SC2086`:
+
+```bash
+# Не рекомендовано
+echo $name
+
+# Рекомендовано
+echo "$name"
+```
+
 Основні команди:
 
 ```vim
@@ -417,9 +463,11 @@ vim.lsp.enable()
 
 | Комбінація | Дія |
 |---|---|
-| `Space + x + x` | Відкрити список діагностик |
+| `Space + x + x` | Помістити діагностики поточного буфера у Location List |
 | `[ d` | Перейти до попередньої діагностики |
 | `] d` | Перейти до наступної діагностики |
+
+Список діагностик поточного вікна можна відкрити командою `:lopen`.
 
 ### 5.9. Telescope
 
@@ -727,6 +775,7 @@ nvim --version
 - Чи працює Tokyo Night.
 - Чи запускаються плагіни.
 - Чи підключається LSP.
+- Чи працює `bashls` разом із ShellCheck для Bash-файлів.
 - Чи працюють основні комбінації клавіш.
 - Чи немає помилок у `:messages`.
 

@@ -104,14 +104,28 @@ map("t", "<Esc>", "<C-\\><C-n>", {
 -- Diagnostics (native LSP)
 -- =========================================================
 
-map("n", "<leader>xx", vim.diagnostic.setloclist, {
-    desc = "Diagnostics list",
+-- Show diagnostic details
+map("n", "<leader>e", vim.diagnostic.open_float, {
+    desc = "Show diagnostic details",
 })
 
+-- Previous diagnostic
 map("n", "[d", vim.diagnostic.goto_prev, {
     desc = "Previous diagnostic",
 })
 
+-- Next diagnostic
 map("n", "]d", vim.diagnostic.goto_next, {
     desc = "Next diagnostic",
 })
+
+-- Diagnostics list (Location List)
+map("n", "<leader>xx", vim.diagnostic.setloclist, {
+    desc = "Diagnostics location list",
+})
+
+-- Diagnostics list (Quickfix)
+map("n", "<leader>qf", vim.diagnostic.setqflist, {
+    desc = "Diagnostics quickfix list",
+})
+
