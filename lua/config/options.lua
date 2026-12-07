@@ -1,6 +1,17 @@
 local opt = vim.opt
 
 -- =========================================================
+-- Swap files
+-- =========================================================
+
+local swap_dir = vim.fn.stdpath("state") .. "/swap"
+
+vim.fn.mkdir(swap_dir, "p")
+
+opt.swapfile = true
+opt.directory = swap_dir .. "//"
+
+-- =========================================================
 -- General
 -- =========================================================
 
@@ -11,7 +22,6 @@ opt.mouse = "a"
 
 opt.hidden = true
 opt.confirm = true
-opt.undofile = true
 
 -- Persistent undo history.
 local undo_dir = vim.fn.stdpath("state") .. "/undo"
@@ -76,7 +86,6 @@ opt.completeopt = { "menu", "menuone", "noselect" }
 opt.backspace = { "indent", "eol", "start" }
 opt.clipboard = "unnamedplus"
 
-opt.swapfile = true
 opt.backup = false
 opt.writebackup = true
 
